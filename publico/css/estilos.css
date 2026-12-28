@@ -482,6 +482,11 @@ legend {
     font-size: 28px;
   }
 }
+.empty #imp {
+  background: none;
+  color: #fff;
+  border-color: #ffffff80;
+}
 .por {
   font-size: 13px !important;
 }

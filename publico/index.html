@@ -17,7 +17,7 @@
 <main><div id="head"></div>
 <div id="empty" class="empty" hidden>
 <svg viewBox="0 0 560 150" role="img" aria-label="Ruta de origen a destino con una parada"><path d="M40 112C150 112 150 46 270 46S400 112 520 112" fill="none" stroke="#08296a" stroke-width="34" stroke-linecap="round"/><path d="M40 112C150 112 150 46 270 46S400 112 520 112" fill="none" stroke="#ffc91f" stroke-width="4" stroke-dasharray="16 14"/><g fill="#fff"><circle cx="40" cy="112" r="13"/><circle cx="270" cy="46" r="10"/><circle cx="520" cy="112" r="13"/></g><g fill="#fff" font-size="17" font-weight="600"><text x="18" y="82">Origen</text><text x="243" y="20">Parada</text><text x="492" y="82">Destino</text></g></svg>
-<h2 id="eh"></h2><p id="ep"></p><button class="main" id="eb"></button></div>
+<h2 id="eh"></h2><p id="ep"></p><button class="main" id="eb"></button> <button id="imp">Cargar archivo</button><input type="file" id="arch" accept=".json,application/json" aria-label="Archivo de tarifas" hidden></div>
 <div id="list"><div class="row bar"><input id="q" type="search" placeholder="Buscar ruta, ciudad u observación" aria-label="Buscar tarifas"><button id="csvC" hidden>Descargar para el cliente</button><button id="csvI">Descargar completo</button></div>
 <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
 <table><thead><tr><th>Tarifa</th><th class="n">Cobro al cliente</th><th class="n">Pago al conductor</th><th class="n">Ganancia</th><th><span hidden>Acciones</span></th></tr></thead><tbody id="tb"></tbody></table><p id="none" class="meta" hidden>Ninguna tarifa coincide con la búsqueda o el filtro.</p></div>

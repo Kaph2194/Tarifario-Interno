@@ -70,6 +70,14 @@ test('la carga se puede repetir y no deja datos a medias', async () => {
   assert.deepEqual(await cargar(datos), { clientes: 0, tarifas: 0 });
   await assert.rejects(cargar({ clientes: [{ id: 'g5', nombre: 'Y' }], tarifas: [{ id: 'g6', cliente: 'g5' }] }));
   assert.equal((await db('tarifario_clientes').where({ id: 'g5' })).length, 0);
+  const x = cliente();
+  assert.equal((await x('POST', 'importar', datos)).estado, 401);
+  await x('POST', 'entrar', { correo: 'ana@prueba.com', clave: 'clave-de-ana-1' });
+  assert.equal((await x('POST', 'importar', datos)).estado, 409);
+  await db('tarifario_clientes').del();
+  assert.equal((await x('POST', 'importar', [])).estado, 400);
+  assert.equal((await x('POST', 'importar', { clientes: [], tarifas: datos.tarifas })).estado, 400);
+  assert.deepEqual(await x('POST', 'importar', datos), { estado: 201, clientes: 1, tarifas: 1 });
 });
 
 test('bloquea después de 10 intentos fallidos', async () => {

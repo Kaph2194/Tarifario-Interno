@@ -3,6 +3,7 @@ const path = require('node:path');
 const express = require('express');
 const { db } = require('./db');
 const { limpiar, salida, Invalido } = require('./campos');
+const { cargar } = require('./cargar');
 const { cifrar, coincide, huella, nuevoToken } = require('./claves');
 
 const DURACION = 12 * 60 * 60 * 1000;
@@ -30,6 +31,7 @@ api.use((req, res, sigue) => {
     return res.status(403).json({ error: 'Solicitud no permitida.' });
   sigue();
 });
+api.use('/importar', express.json({ limit: '2mb' }));
 api.use(express.json({ limit: '50kb' }));
 
 const leerToken = (req) =>
@@ -109,6 +111,15 @@ api.get('/datos', async (req, res) => {
     clientes: c.map((f) => salida('clientes', f)),
     tarifas: t.map((f) => salida('tarifas', f)),
   });
+});
+
+// Carga inicial desde un archivo. Solo con el tarifario vacío, para no mezclar datos.
+api.post('/importar', async (req, res) => {
+  if (await db('tarifario_clientes').first('id'))
+    return res
+      .status(409)
+      .json({ error: 'El tarifario ya tiene datos. La carga inicial solo funciona cuando está vacío.' });
+  res.status(201).json(await cargar(req.body, req.nombre));
 });
 
 api.param('tabla', (req, res, sigue, t) =>

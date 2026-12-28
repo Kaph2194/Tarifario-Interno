@@ -20,6 +20,7 @@ window.datos = (() => {
     entrar: (correo, clave) => pedir('POST', 'entrar', { correo, clave }),
     salir: () => pedir('POST', 'salir'),
     leer: () => pedir('GET', 'datos'),
+    importar: (contenido) => pedir('POST', 'importar', contenido),
     nuevoId: () =>
       Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''),
     crear: (tabla, id, datos) => pedir('POST', `${tabla}/${id}`, { datos }),

@@ -121,6 +121,7 @@
         : 'Agrega una por origen y destino, hora, parada, tiempo de espera, ciudad, zona o servicio.';
       $('eb').textContent = n ? 'Nuevo cliente' : 'Nueva tarifa';
       $('eb').disabled = dead;
+      $('imp').hidden = !n;
     }
     $('chips').innerHTML = [
       ['', 'Todas'],
@@ -396,6 +397,30 @@
   $('q').oninput = draw;
   $('newT').onclick = () => openT(null);
   $('newC').onclick = () => openC(null);
+  $('imp').onclick = () => $('arch').click();
+  $('arch').onchange = async (e) => {
+    const f = e.target.files[0];
+    e.target.value = '';
+    if (!f || busy) return;
+    busy = true;
+    $('imp').disabled = true;
+    try {
+      let contenido;
+      try {
+        contenido = JSON.parse(await f.text());
+      } catch {
+        throw { mensaje: 'Ese archivo no es válido. Elige datos.json.' };
+      }
+      const r = await datos.importar(contenido);
+      await recargar();
+      say(`Cargados ${r.clientes} clientes y ${r.tarifas} tarifas`);
+    } catch (x) {
+      say(why(x));
+    } finally {
+      busy = false;
+      $('imp').disabled = false;
+    }
+  };
   $('eb').onclick = () => (C.length ? openT(null) : openC(null));
 
   function csv(full) {
