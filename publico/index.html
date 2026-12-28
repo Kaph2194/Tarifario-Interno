@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tarifario interno</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head><body>
+<header><div class="wrap"><h1>Tarifario interno</h1><div class="row"><span id="quien"></span><button id="salir" hidden>Salir</button><button class="main" id="newT" hidden>Nueva tarifa</button></div></div></header>
+<div class="wrap"><p class="note" id="note" role="status">Cargando clientes y tarifas…</p>
+<section id="login" hidden><h2>Entrar</h2><form id="fL">
+<label>Correo<input id="l-correo" type="email" autocomplete="username" required></label>
+<label>Contraseña<input id="l-clave" type="password" autocomplete="current-password" required></label>
+<p class="err" id="eL" role="alert" hidden></p><button class="main">Entrar</button></form></section>
+<div class="cols" id="app" hidden>
+<aside aria-label="Clientes"><div class="row"><select id="pick" aria-label="Cliente"></select><button id="newC" style="flex:1 0 auto">Nuevo cliente</button></div><ul id="cl"></ul></aside>
+<main><div id="head"></div>
+<div id="empty" class="empty" hidden>
+<svg viewBox="0 0 560 150" role="img" aria-label="Ruta de origen a destino con una parada"><path d="M40 112C150 112 150 46 270 46S400 112 520 112" fill="none" stroke="#08296a" stroke-width="34" stroke-linecap="round"/><path d="M40 112C150 112 150 46 270 46S400 112 520 112" fill="none" stroke="#ffc91f" stroke-width="4" stroke-dasharray="16 14"/><g fill="#fff"><circle cx="40" cy="112" r="13"/><circle cx="270" cy="46" r="10"/><circle cx="520" cy="112" r="13"/></g><g fill="#fff" font-size="17" font-weight="600"><text x="18" y="82">Origen</text><text x="243" y="20">Parada</text><text x="492" y="82">Destino</text></g></svg>
+<h2 id="eh"></h2><p id="ep"></p><button class="main" id="eb"></button></div>
+<div id="list"><div class="row bar"><input id="q" type="search" placeholder="Buscar ruta, ciudad u observación" aria-label="Buscar tarifas"><button id="csvC" hidden>Descargar para el cliente</button><button id="csvI">Descargar completo</button></div>
+<div class="chips" id="chips" role="group" aria-label="Filtrar por tipo"></div>
+<table><thead><tr><th>Tarifa</th><th class="n">Cobro al cliente</th><th class="n">Pago al conductor</th><th class="n">Ganancia</th><th><span hidden>Acciones</span></th></tr></thead><tbody id="tb"></tbody></table><p id="none" class="meta" hidden>Ninguna tarifa coincide con la búsqueda o el filtro.</p></div>
+</main></div></div>
+
+<dialog id="dT" aria-labelledby="hT"><h2 id="hT"></h2><form id="fT" novalidate>
+<label class="w">Cliente<select id="t-cliente" name="cliente"></select></label>
+<fieldset class="w"><legend>Tipo de tarifa</legend><div class="opts" id="opts"></div></fieldset>
+<label data-for="viaje">Origen<input id="t-origen" name="origen" autocomplete="off"></label>
+<label data-for="viaje">Destino<input id="t-destino" name="destino" autocomplete="off"></label>
+<label data-for="parada" class="w">Lugar de la parada <i>(opcional)</i><input id="t-lugar" name="lugar" autocomplete="off"></label>
+<label data-for="hora" class="w">Mínimo de horas <i>(opcional)</i><input id="t-minimo" name="minimo" inputmode="decimal"></label>
+<label data-for="espera">Se cobra cada <i>(minutos)</i><input id="t-cada" name="cada" inputmode="numeric"></label>
+<label data-for="espera">Minutos de gracia <i>(opcional)</i><input id="t-gracia" name="gracia" inputmode="numeric"></label>
+<label class="w">Ciudad <i id="copt">(opcional)</i><input id="t-ciudad" name="ciudad" list="ciudades" autocomplete="off"></label><datalist id="ciudades"></datalist>
+<label class="w">Descripción<input id="t-descripcion" name="descripcion" autocomplete="off"></label>
+<label class="w">Observaciones <i>(opcional)</i><textarea id="t-obs" name="obs"></textarea></label>
+<label>Cobro al cliente <i>(puede quedar pendiente)</i><input id="t-cobro" name="cobro" inputmode="decimal" placeholder="$ 0" autocomplete="off"></label>
+<label>Pago al conductor<input id="t-pago" name="pago" inputmode="decimal" placeholder="$ 0" autocomplete="off"></label>
+<div class="w sum" id="sum" aria-live="polite"></div><p class="w err" id="eT" role="alert" hidden></p>
+<div class="w row"><button class="main">Guardar tarifa</button><button type="button" data-close>Cancelar</button></div></form></dialog>
+
+<dialog id="dC" aria-labelledby="hC"><h2 id="hC"></h2><form id="fC" novalidate>
+<label class="w">Nombre del cliente o empresa<input id="c-nombre" name="nombre" autocomplete="off"></label>
+<label>Documento o NIT <i>(opcional)</i><input id="c-documento" name="documento" autocomplete="off"></label>
+<label>Persona de contacto <i>(opcional)</i><input id="c-contacto" name="contacto" autocomplete="off"></label>
+<label>Teléfono <i>(opcional)</i><input id="c-telefono" name="telefono" type="tel" autocomplete="off"></label>
+<label>Correo <i>(opcional)</i><input id="c-correo" name="correo" type="email" autocomplete="off"></label>
+<label class="w">Observaciones <i>(opcional)</i><textarea id="c-obs" name="obs"></textarea></label>
+<p class="w err" id="eC" role="alert" hidden></p>
+<div class="w row"><button class="main">Guardar cliente</button><button type="button" data-close>Cancelar</button></div></form></dialog>
+
+<dialog id="dX" aria-labelledby="hX"><h2 id="hX"></h2><p id="pX"></p><p class="err" id="eX" role="alert" hidden></p><div class="row"><button id="okX">Eliminar cliente</button><button data-close>Cancelar</button></div></dialog>
+<div id="toast" role="status" hidden><span></span><button>Deshacer</button></div>
+<script src="js/datos.js"></script>
+<script src="js/app.js"></script>
+</body></html>
